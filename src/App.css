@@ -1,0 +1,442 @@
+/* Select wrapper positioning */
+.select-wrapper {
+  position: relative;
+  z-index: 9999;
+}
+
+/* Ensure Radix UI portals are properly positioned */
+[data-radix-select-portal] {
+  z-index: 9999 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
+
+[data-radix-select-portal] > * {
+  pointer-events: auto !important;
+}
+
+/* Prevent animation conflicts */
+[data-radix-select-content][data-state="open"],
+[data-radix-select-content][data-state="closed"] {
+  animation: none !important;
+}
+
+/* Global 3D perspective */
+body {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  overflow-x: hidden;
+}
+
+/* Game container with 3D depth */
+.game-container-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  min-height: 100vh;
+  position: relative;
+  /* Fix shaking by disabling GPU acceleration for background */
+  will-change: auto;
+  transform: translateZ(0);
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+}
+
+/* Floating particles background */
+.particles-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  /* Fix shaking by using transform3d */
+  transform: translate3d(0, 0, 0);
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+  /* Fix shaking by using transform3d */
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 20%; animation-delay: 1s; }
+.particle:nth-child(3) { left: 30%; animation-delay: 2s; }
+.particle:nth-child(4) { left: 40%; animation-delay: 3s; }
+.particle:nth-child(5) { left: 50%; animation-delay: 4s; }
+.particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+.particle:nth-child(7) { left: 70%; animation-delay: 0.5s; }
+.particle:nth-child(8) { left: 80%; animation-delay: 1.5s; }
+.particle:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+
+@keyframes float {
+  0%, 100% { 
+    transform: translate3d(0, 100vh, 0) rotate(0deg); 
+    opacity: 0; 
+  }
+  10% { 
+    transform: translate3d(0, 90vh, 0) rotate(36deg); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: translate3d(0, 50vh, 0) rotate(180deg); 
+    opacity: 1; 
+  }
+  90% { 
+    transform: translate3d(0, 10vh, 0) rotate(324deg); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate3d(0, -100px, 0) rotate(360deg); 
+    opacity: 0; 
+  }
+}
+
+/* Enhanced 3D cards */
+.card-3d {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card-3d:hover {
+  transform: translate3d(0, -5px, 0) rotateX(5deg) rotateY(5deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 3D buttons */
+.btn-3d {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  color: white;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-3d:hover::before {
+  left: 100%;
+}
+
+.btn-3d:hover {
+  transform: translate3d(0, -2px, 0) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-3d:active {
+  transform: translate3d(0, 0, 0) scale(0.95);
+}
+
+/* 3D input fields */
+.input-3d {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: white;
+  backdrop-filter: blur(10px);
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+
+.input-3d:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+  transform: translateZ(10px);
+}
+
+/* Floating logo */
+.logo-3d {
+  animation: float-logo 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes float-logo {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+/* 3D progress indicators */
+.progress-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* 3D text effects */
+.text-3d {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+}
+
+/* 3D navigation */
+.nav-3d {
+  backdrop-filter: blur(20px);
+  transform-style: preserve-3d;
+}
+
+.nav-item-3d {
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+
+.nav-item-3d:hover {
+  transform: translateZ(10px);
+}
+
+/* 3D game elements */
+.game-board-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Neon frame block removed to avoid CSS parse errors */
+/* Simplified: remove custom segment/food styles that conflicted */
+
+/* 3D score display */
+.score-3d {
+  transform-style: preserve-3d;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* HUD chips and bars */
+/* HUD chips and bars (removed) */
+
+
+
+
+/* 3D modal */
+.modal-3d {
+  transform-style: preserve-3d;
+  backdrop-filter: blur(20px);
+}
+
+/* 3D spinner */
+.spinner-3d {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin3d 1s linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes spin3d {
+  0% { transform: rotate(0deg) rotateX(0deg); }
+  100% { transform: rotate(360deg) rotateX(360deg); }
+}
+
+/* Interactive 3D elements */
+.interactive-3d {
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+
+.interactive-3d:hover {
+  transform: translateZ(5px) scale(1.02);
+}
+
+/* Depth layers */
+.depth-layer-1 { transform: translateZ(10px); }
+.depth-layer-2 { transform: translateZ(20px); }
+.depth-layer-3 { transform: translateZ(30px); }
+.depth-layer-4 { transform: translateZ(40px); }
+.depth-layer-5 { transform: translateZ(50px); }
+
+/* Parallax 3D effect */
+.parallax-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease;
+}
+
+/* Glow effects */
+.glow-3d {
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.glow-3d:hover {
+  box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+}
+
+/* Performance optimizations */
+.will-change-3d {
+  will-change: transform;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Responsive adjustments for 3D effects */
+@media (max-width: 768px) {
+  .game-container-3d {
+    perspective: 500px;
+  }
+  
+  .card-3d:hover {
+    transform: translateY(-2px) rotateX(2deg) rotateY(2deg);
+  }
+  
+  .btn-3d:hover {
+    transform: translateY(-1px) scale(1.02);
+  }
+}
+
+/* Additional safety measures for DOM manipulation */
+[data-radix-portal] {
+  z-index: 9999 !important;
+  position: fixed !important;
+}
+
+[data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}
+
+/* Prevent any orphaned elements from causing issues */
+div[style*="position: fixed"][style*="z-index"] {
+  pointer-events: auto !important;
+}
+
+/* Ensure proper cleanup of motion elements */
+[data-framer-motion-portal] {
+  z-index: 9998 !important;
+  position: fixed !important;
+}
+
+/* Additional cleanup for any problematic elements */
+[style*="z-index: 9999"],
+[style*="z-index: 9998"],
+[style*="z-index: 9997"] {
+  position: relative !important;
+}
+
+/* Prevent animation conflicts with Radix UI */
+[data-radix-select-content],
+[data-radix-dialog-content],
+[data-radix-popover-content] {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Theme variables */
+
+
+
+
+/* Aggressive cleanup for framer-motion */
+[data-framer-motion-portal],
+[data-framer-motion-content] {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Prevent any motion divs from causing issues */
+div[data-framer-motion-portal] {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Force cleanup of any problematic portals */
+[data-radix-portal],
+[data-framer-motion-portal] {
+  position: relative !important;
+  z-index: auto !important;
+  pointer-events: auto !important;
+}
+
+/* Prevent any orphaned elements */
+*[style*="position: fixed"][style*="z-index"] {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Additional safety for all elements */
+* {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Override for specific elements that need positioning */
+.game-container-3d,
+.nav-3d,
+.card-3d,
+.btn-3d,
+.input-3d,
+.score-3d,
+.modal-3d {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Force cleanup of any problematic nodes */
+[data-radix-*] {
+  position: relative !important;
+  z-index: auto !important;
+}
+
+/* Prevent any animation conflicts */
+* {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Allow only specific animations */
+.particle,
+.logo-3d,
+.progress-dot,
+.food-3d,
+.spinner-3d,
+.btn-3d:hover,
+.card-3d:hover {
+  animation: inherit !important;
+  transition: inherit !important;
+}
+
+
