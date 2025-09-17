@@ -191,7 +191,7 @@ export default function BattlePass() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-[100dvh] flex items-center justify-center safe-pb">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-yellow-400/30 border-t-yellow-400 rounded-full animate-spin mx-auto mb-4" />
           <p className="text-white/70">טוען באטל פאס...</p>
@@ -202,7 +202,7 @@ export default function BattlePass() {
 
   if (!player) {
     return (
-      <div className="min-h-screen p-4 md:p-8 flex items-center justify-center">
+      <div className="min-h-[100dvh] p-4 md:p-8 flex items-center justify-center safe-pb">
         <Card className="bg-white/10 backdrop-blur-lg border-white/20 shadow-2xl max-w-md w-full">
           <CardContent className="text-center p-8">
             <Crown className="w-16 h-16 text-yellow-400 mx-auto mb-4" />
@@ -223,7 +223,7 @@ export default function BattlePass() {
   const hasPremium = player.battle_pass_tier >= 3;
 
   return (
-    <div className="min-h-screen p-4 md:p-8">
+    <div className="min-h-[100dvh] p-4 md:p-8 safe-pb">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-6">
             <Link to={createPageUrl("Lobby")}>

@@ -3,13 +3,14 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   if (!canvas) throw new Error("canvas element is required");
   const ctx = canvas.getContext("2d");
 
-  // מערכת סקינים מתקדמת
+  // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”
   const SNAKE_SKINS = {
     classic: {
       name: "Classic",
-      headColor: "#4a90e2",
-      bodyColor: "#4a90e2",
-      tailColor: "#4a90e2",
+      // Softer warm tones to resemble worm-like look
+      headColor: "#d7b089",
+      bodyColor: "#c99863",
+      tailColor: "#b67e3d",
       headType: "classic",
       special: false
     },
@@ -71,6 +72,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     gameOver: false,
     selectedSkin: "classic",
     showBattlePass: false,
+    showBattlePassButton: false,
     // Challenge modifiers
     speedMultiplier: 1,
     scoreMultiplier: 1,
@@ -106,7 +108,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     }
   } catch (_) {}
 
-  // אזור כפתור סגירת Battle Pass (לבדיקת פגיעה)
+  // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” Battle Pass (׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ)
   let battlePassCloseArea = null;
 
   function resize() {
@@ -135,11 +137,11 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   }
 
   function drawBattlePass(dpr) {
-    // שכבת רקע
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¢
     ctx.fillStyle = 'rgba(15, 10, 35, 0.95)';
     ctx.fillRect(0, 0, canvas.width / dpr, canvas.height / dpr);
 
-    // כותרת
+    // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€”
     ctx.fillStyle = '#ffd700';
     ctx.font = `bold ${28 / dpr}px Arial`;
     ctx.textAlign = 'center';
@@ -147,9 +149,9 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx.fillStyle = 'rgba(255,255,255,0.8)';
     ctx.font = `${14 / dpr}px Arial`;
     const daysLeft = Math.ceil((state.battlePass.seasonEndsAt - Date.now()) / (24*60*60*1000));
-    ctx.fillText(`Season ${state.battlePass.seasonId} · ${Math.max(0, daysLeft)} days left · Medals: ${state.battlePass.medals}`, canvas.width / dpr / 2, 84 / dpr);
+    ctx.fillText(`Season ${state.battlePass.seasonId} ׳²ֲ²ײ²ֲ· ${Math.max(0, daysLeft)} days left ׳²ֲ²ײ²ֲ· Medals: ${state.battlePass.medals}`, canvas.width / dpr / 2, 84 / dpr);
 
-    // מסילות: Free (עליון) + Premium (תחתון)
+    // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”: Free (׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ) + Premium (׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ)
     const trackYFree = canvas.height / dpr / 2 - 40 / dpr;
     const trackYPremium = canvas.height / dpr / 2 + 40 / dpr;
     const trackMargin = 60 / dpr;
@@ -162,7 +164,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx.strokeStyle = '#33b5ff';
     ctx.beginPath(); ctx.moveTo(trackMargin, trackYPremium); ctx.lineTo(trackMargin + trackW, trackYPremium); ctx.stroke();
 
-    // שלבים (tiers) לשני המסלולים
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ (tiers) ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     const tiers = state.battlePass.tiers;
     const gap = trackW / (tiers.length - 1);
     tiers.forEach((t, idx) => {
@@ -182,7 +184,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       const btnFW = 70 / dpr, btnFH = 22 / dpr; const btnFY = yFree + h + 6 / dpr;
       ctx.fillStyle = canClaimFree ? '#00d084' : 'rgba(255,255,255,0.2)';
       roundRect(ctx, x - btnFW / 2, btnFY, btnFW, btnFH, 6 / dpr); ctx.fill();
-      ctx.fillStyle = '#000'; ctx.font = `${12 / dpr}px Arial`; ctx.fillText(canClaimFree ? 'קבל' : `${t.required}`, x, btnFY + btnFH * 0.7);
+      ctx.fillStyle = '#000'; ctx.font = `${12 / dpr}px Arial`; ctx.fillText(canClaimFree ? '׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ' : `${t.required}`, x, btnFY + btnFH * 0.7);
 
       // PREMIUM card (bottom)
       const yPr = trackYPremium + 20 / dpr;
@@ -193,14 +195,14 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       const btnPW = 70 / dpr, btnPH = 22 / dpr; const btnPY = yPr + h + 6 / dpr;
       ctx.fillStyle = canClaimPremium ? '#00d084' : 'rgba(255,255,255,0.2)';
       roundRect(ctx, x - btnPW / 2, btnPY, btnPW, btnPH, 6 / dpr); ctx.fill();
-      ctx.fillStyle = '#000'; ctx.font = `${12 / dpr}px Arial`; ctx.fillText(canClaimPremium ? 'קבל' : (state.battlePass.premium ? `${t.required}` : 'פרימיום'), x, btnPY + btnPH * 0.7);
-      // שמירת אזורי פגיעה
+      ctx.fillStyle = '#000'; ctx.font = `${12 / dpr}px Arial`; ctx.fillText(canClaimPremium ? '׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ' : (state.battlePass.premium ? `${t.required}` : '׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ'), x, btnPY + btnPH * 0.7);
+      // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ
       if (!bpHit.claimAreas) bpHit.claimAreas = [];
       bpHit.claimAreas.push({ idx, type: 'free', x: x - btnFW / 2, y: btnFY, w: btnFW, h: btnFH });
       bpHit.claimAreas.push({ idx, type: 'premium', x: x - btnPW / 2, y: btnPY, w: btnPW, h: btnPH });
     });
 
-    // כפתור סגירה
+    // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ
     const closeW = 120 / dpr, closeH = 40 / dpr;
     const closeX = canvas.width / dpr / 2 - closeW / 2;
     const closeY = canvas.height / dpr - closeH - 24 / dpr;
@@ -210,13 +212,13 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx.fillStyle = '#fff';
     ctx.font = `bold ${16 / dpr}px Arial`;
     ctx.textAlign = 'center';
-    ctx.fillText('סגור', closeX + closeW / 2, closeY + closeH / 1.6);
+    ctx.fillText('׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨', closeX + closeW / 2, closeY + closeH / 1.6);
 
-    // שמירת אזור הכפתור
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
     battlePassCloseArea = { x: closeX, y: closeY, w: closeW, h: closeH };
   }
 
-  // כלי לציור מלבן עם פינות מעוגלות
+  // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”
   function roundRect(ctx2, x, y, w, h, r) {
     ctx2.beginPath();
     ctx2.moveTo(x + r, y);
@@ -227,12 +229,13 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx2.closePath();
   }
 
-  // מלבן כפתור Battle Pass בהתאם ל-DPR ולגודל הקנבס
-  function getBattlePassButtonRect() {
+  // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ Battle Pass ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ-DPR ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¡
+    function getBattlePassButtonRect() {
+    if (!state.showBattlePassButton) {
+      return { x: -10000, y: -10000, w: 0, h: 0 };
+    }
     const dpr = Math.max(1, window.devicePixelRatio || 1);
-    // הגדלה קלה של הכפתור
     const w = 200 / dpr, h = 64 / dpr;
-    // מיקום בפינה הימנית-עליונה, מרווח אנכי גדול כדי לא להתכסות ע"י נביגציה
     const x = canvas.width / dpr - w - 20 / dpr;
     const y = 80 / dpr;
     return { x, y, w, h };
@@ -243,7 +246,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
 
   // Server-authoritative stubs (client requests)
   async function serverClaimReward({ seasonId, tierIndex, track }) {
-    // כאן אמור להיות fetch לשרת; כרגע סימולציה מקומית בלבד
+    // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” fetch ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€”; ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¢ ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ
     const t = state.battlePass.tiers[tierIndex];
     if (!t) return { ok: false, reason: 'invalid_tier' };
     if (track === 'free') {
@@ -259,7 +262,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   }
 
   async function serverBuyPremium({ seasonId }) {
-    // סימולציה: קנייה תמיד מצליחה
+    // ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ: ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ
     state.battlePass.premium = true;
     return { ok: true };
   }
@@ -284,11 +287,11 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   }
   function generateWalls() {
     const walls = [];
-    // קירות חיצוניים בלבד
-    walls.push({ x: 0, y: 0, width: state.worldSize, height: 50 }); // עליון
-    walls.push({ x: 0, y: state.worldSize - 50, width: state.worldSize, height: 50 }); // תחתון
-    walls.push({ x: 0, y: 0, width: 50, height: state.worldSize }); // שמאלי
-    walls.push({ x: state.worldSize - 50, y: 0, width: 50, height: state.worldSize }); // ימני
+    // ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ
+    walls.push({ x: 0, y: 0, width: state.worldSize, height: 50 }); // ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+    walls.push({ x: 0, y: state.worldSize - 50, width: state.worldSize, height: 50 }); // ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+    walls.push({ x: 0, y: 0, width: 50, height: state.worldSize }); // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢
+    walls.push({ x: state.worldSize - 50, y: 0, width: 50, height: state.worldSize }); // ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢
     
     return walls;
   }
@@ -325,14 +328,13 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       tailColor: selectedSkin.tailColor,
       headType: selectedSkin.headType,
       special: selectedSkin.special,
+      color: selectedSkin.bodyColor,
       dir: { x: 1, y: 0 },
       speed: 150,
-      segments: [
-        { x: state.worldSize / 2, y: state.worldSize / 2 },
-        { x: state.worldSize / 2 - 35, y: state.worldSize / 2 },
-        { x: state.worldSize / 2 - 70, y: state.worldSize / 2 },
-        { x: state.worldSize / 2 - 105, y: state.worldSize / 2 },
-      ],
+      segments: Array.from({ length: 14 }).map((_, i) => ({
+        x: state.worldSize / 2 - i * 12,
+        y: state.worldSize / 2,
+      })),
       glow: 0,
       trail: [],
       score: 0
@@ -344,7 +346,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     state.food = generateFood();
     state.walls = generateWalls();
 
-    // יצירת נחשים AI
+    // ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ AI
     const aiColors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff', '#5f27cd'];
     const aiNames = ['AyyeAyye', 'Foxy', 'Robo', 'Dragon', 'Shadow', 'Flame', 'Ice', 'Thunder'];
     for (let i = 0; i < 8; i++) {
@@ -363,7 +365,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   }
 
   function checkWallCollision(head) {
-    // שמרנו את הפונקציה לשימוש אפשרי – אך כבר לא מאפסים מצב כשיש פגיעה
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֻ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ
     for (const wall of state.walls) {
       if (
         head.x + state.radius > wall.x &&
@@ -377,7 +379,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     return false;
   }
 
-  // החזרה (bounce) מהקירות במקום איפוס/מוות – שומר על ניקוד ומצב
+  // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ (bounce) ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¡/׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֻ
   function applyWallBounceToHead(head, dir) {
     const wallThickness = 50;
     const minX = wallThickness + state.radius;
@@ -410,28 +412,28 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   }
 
   function createFoodFromSnake(snake) {
-    // יצירת אוכל מכל קטע של הנחש שמת
+    // ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ¢ ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”
     snake.segments.forEach((segment, index) => {
-      // כל 3 קטעים יוצרים אוכל אחד (לא יותר מדי אוכל)
+      // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ 3 ׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ (׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ)
       if (index % 3 === 0) {
         const foodColor = snake.color;
         const foodSize = 8 + Math.random() * 6;
         
         state.food.push({
-          x: segment.x + (Math.random() - 0.5) * 20, // פיזור קטן
+          x: segment.x + (Math.random() - 0.5) * 20, // ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ
           y: segment.y + (Math.random() - 0.5) * 20,
           color: foodColor,
           size: foodSize,
           pulse: 0,
-          type: 'snake_food', // סוג מיוחד של אוכל
-          glow: 1 // זוהר חזק יותר
+          type: 'snake_food', // ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג„¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ
+          glow: 1 // ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¨
         });
       }
     });
   }
 
   function checkCollision(head, snake) {
-    // בדיקת התנגשות עם נחשים אחרים בלבד
+    // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ
     for (const otherSnake of state.players.values()) {
       if (otherSnake.id === snake.id) continue;
       
@@ -454,7 +456,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
 
     const head = aiSnake.segments[0];
     
-    // חיפוש אוכל קרוב
+    // ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֻ
     let closestFood = null;
     let closestDistance = Infinity;
     
@@ -468,7 +470,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       }
     });
 
-    // עדכון כיוון לכיוון האוכל
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ
     if (closestFood && closestDistance < 300) {
       const dx = closestFood.x - head.x;
       const dy = closestFood.y - head.y;
@@ -478,7 +480,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
         aiSnake.dir.y = dy / length;
       }
     } else {
-      // תנועה אקראית
+      // ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ³ג€”
       aiSnake.lastDirectionChange += dt;
       if (aiSnake.lastDirectionChange > 2) {
         aiSnake.dir.x = Math.random() - 0.5;
@@ -487,34 +489,34 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       }
     }
 
-    // נרמול כיוון
+    // ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
     const dirLength = Math.sqrt(aiSnake.dir.x * aiSnake.dir.x + aiSnake.dir.y * aiSnake.dir.y);
     if (dirLength > 0) {
       aiSnake.dir.x /= dirLength;
       aiSnake.dir.y /= dirLength;
     }
 
-    // עדכון מיקום
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
     const newHead = { ...head };
     newHead.x += aiSnake.dir.x * aiSnake.speed * dt;
     newHead.y += aiSnake.dir.y * aiSnake.speed * dt;
 
-    // בדיקת התנגשות עם נחשים
+    // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     if (checkCollision(newHead, aiSnake)) {
-      // הנחש מת - יצירת אוכל מהנחש שמת
+      // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€” - ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”
       createFoodFromSnake(aiSnake);
-      // הסר אותו
+      // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢
       state.players.delete(aiSnake.id);
       state.aiSnakes = state.aiSnakes.filter(s => s.id !== aiSnake.id);
       return;
     }
 
-    // קפיצה מהקיר (bounce) במקום עטיפה
+    // ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨ (bounce) ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ
     applyWallBounceToHead(newHead, aiSnake.dir);
 
     aiSnake.segments.unshift(newHead);
 
-    // בדיקת אוכל
+    // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ
     let ateFood = false;
     for (let i = state.food.length - 1; i >= 0; i--) {
       const food = state.food[i];
@@ -527,7 +529,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
         aiSnake.score += food.type === 'special' ? 10 : 1;
         ateFood = true;
         
-        // הוספת אוכל חדש
+        // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ©
         state.food.push({
           x: Math.random() * state.worldSize,
           y: Math.random() * state.worldSize,
@@ -544,14 +546,14 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       aiSnake.segments.pop();
     }
     
-    // שמירה על מרווחים קבועים בין הקטעים
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     for (let i = 1; i < aiSnake.segments.length; i++) {
       const prev = aiSnake.segments[i - 1];
       const curr = aiSnake.segments[i];
       const dx = prev.x - curr.x;
       const dy = prev.y - curr.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      const targetDistance = 35; // מרווח קבוע כמו בתמונה
+      const targetDistance = 12; // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ
       
       if (distance > targetDistance) {
         const ratio = targetDistance / distance;
@@ -564,10 +566,10 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
   function update(dt) {
     if (!state.me || state.gameOver) return;
     
-    // עדכון נחש השחקן
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ
     const head = { ...state.me.segments[0] };
     
-    // שליטה בעכבר - הנחש הולך לכיוון העכבר
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨ - ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨
     const canvasRect = canvas.getBoundingClientRect();
     const mouseX = state.mousePos.x - canvasRect.width / 2;
     const mouseY = state.mousePos.y - canvasRect.height / 2;
@@ -578,15 +580,15 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       state.me.dir.y = mouseY / length;
     }
 
-    // האצה כשלוחצים על העכבר
+    // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨
     const currentSpeed = (state.mousePressed ? state.me.speed * 2 : state.me.speed) * state.speedMultiplier;
     head.x += state.me.dir.x * currentSpeed * dt;
     head.y += state.me.dir.y * currentSpeed * dt;
 
-    // קפיצה מהקיר (bounce) במקום איפוס/עטיפה – שומר על ניקוד
+    // ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨ (bounce) ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¡/׳³ֲ³ײ²ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ
     applyWallBounceToHead(head, state.me.dir);
 
-    // בדיקת התנגשות עם נחשים אחרים - עדיין מוות
+    // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ - ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”
         if (checkCollision(head, state.me)) {
       if (state.shieldUses > 0) {
         state.shieldUses -= 1;
@@ -598,12 +600,12 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       }
     }
 
-    // ביטול עטיפה – הטיפול נעשה בבאונס מול הקירות
+    // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¡ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”
 
-    // הוספת ראש חדש
+    // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ©
     state.me.segments.unshift(head);
     
-    // בדיקת אוכל
+    // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ
     let ateFood = false;
     for (let i = state.food.length - 1; i >= 0; i--) {
       const food = state.food[i];
@@ -616,7 +618,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
         state.score += (food.type === 'special' ? 10 : 1) * state.scoreMultiplier;
         ateFood = true;
         
-        // הוספת אוכל חדש
+        // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ©
         state.food.push({
           x: Math.random() * state.worldSize,
           y: Math.random() * state.worldSize,
@@ -626,25 +628,25 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           type: Math.random() > 0.8 ? 'special' : 'normal'
         });
         
-        // אפקט זוהר
+        // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨
         state.me.glow = 1;
         break;
       }
     }
 
-    // אם לא אכל - הסר זנב
+    // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ - ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ
     if (!ateFood) {
       state.me.segments.pop();
     }
     
-    // שמירה על מרווחים קבועים בין הקטעים
+    // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     for (let i = 1; i < state.me.segments.length; i++) {
       const prev = state.me.segments[i - 1];
       const curr = state.me.segments[i];
       const dx = prev.x - curr.x;
       const dy = prev.y - curr.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      const targetDistance = 35; // מרווח קבוע כמו בתמונה
+      const targetDistance = 12; // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ
       
       if (distance > targetDistance) {
         const ratio = targetDistance / distance;
@@ -653,39 +655,39 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       }
     }
 
-    // עדכון מצלמה חלק
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§
     const targetX = head.x;
     const targetY = head.y;
     state.camera.x += (targetX - state.camera.x) * 0.1;
     state.camera.y += (targetY - state.camera.y) * 0.1;
 
-    // עדכון אוכל
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ
     state.food.forEach(food => {
       food.pulse += dt * 3;
     });
 
-    // עדכון זוהר
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨
     if (state.me.glow > 0) {
       state.me.glow -= dt * 2;
     }
 
-    // עדכון נחשים AI
+    // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ AI
     state.aiSnakes.forEach(aiSnake => {
       updateAI(aiSnake, dt);
     });
   }
 
   function drawBackground() {
-    // רקע כהה כמו Snake.io
+    // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¢ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ Snake.io
     const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    gradient.addColorStop(0, '#0a0a0a');
-    gradient.addColorStop(0.5, '#1a1a1a');
-    gradient.addColorStop(1, '#0f0f0f');
+    gradient.addColorStop(0, '#0b0f16');
+    gradient.addColorStop(0.5, '#122033');
+    gradient.addColorStop(1, '#0b0f16');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // רשת משושה כהה
-    ctx.strokeStyle = 'rgba(0, 255, 0, 0.1)';
+    // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ©׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = 1;
     const hexSize = 25;
     const hexWidth = hexSize * 2;
@@ -710,6 +712,54 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     }
   }
 
+  // New arena background resembling soft blue hex style
+  function drawArenaBackground() {
+    // Soft blue gradient with darker mid-band
+    const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    g.addColorStop(0.0, '#bfe7ef');
+    g.addColorStop(0.25, '#a9d7e3');
+    g.addColorStop(0.50, '#7b97a3');
+    g.addColorStop(0.75, '#a9d7e3');
+    g.addColorStop(1.0, '#bfe7ef');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Hex grid with occasional filled cells
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1;
+    const hexSize = 34;
+    const hexWidth = hexSize * 2;
+    const hexHeight = hexSize * Math.sqrt(3);
+    let idx = 0;
+    for (let y = -hexHeight; y < canvas.height + hexHeight; y += hexHeight * 0.9) {
+      for (let x = -hexWidth; x < canvas.width + hexWidth; x += hexWidth * 0.8) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          const hx = x + hexSize * Math.cos(angle);
+          const hy = y + hexSize * Math.sin(angle);
+          if (i === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        if ((idx++ % 6) === 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+
+    // Vignette
+    const rx = canvas.width / 2, ry = canvas.height / 2;
+    const v = ctx.createRadialGradient(rx, ry, Math.min(rx, ry) * 0.2, rx, ry, Math.max(rx, ry));
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(1, 'rgba(0,0,0,0.15)');
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
   function draw() {
     const dpr = Math.max(1, window.devicePixelRatio || 1);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -717,16 +767,16 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx.globalAlpha = 1;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawBackground();
+    drawArenaBackground();
 
-    // מעבר למערכת צירים של העולם
+    // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ
     ctx.save();
     ctx.translate(
       Math.floor(canvas.width / dpr / 2 - state.camera.x),
       Math.floor(canvas.height / dpr / 2 - state.camera.y)
     );
 
-    // ציור קירות - שקופים כמו ב-Snake.io
+    // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” - ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ-Snake.io
     state.walls.forEach(wall => {
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
@@ -735,15 +785,15 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       ctx.strokeRect(wall.x, wall.y, wall.width, wall.height);
     });
 
-    // ציור אוכל
+    // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ
     state.food.forEach(food => {
       const pulseSize = food.size + Math.sin(food.pulse) * 2;
       
-      // זוהר
+      // ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨
       ctx.shadowColor = food.color;
       ctx.shadowBlur = 15;
       
-      // גרדיאנט
+      // ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ
       const gradient = ctx.createRadialGradient(
         food.x, food.y, 0,
         food.x, food.y, pulseSize
@@ -757,7 +807,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       ctx.arc(food.x, food.y, pulseSize, 0, Math.PI * 2);
       ctx.fill();
       
-              // הילה
+              // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ
         if (food.type === 'special') {
           ctx.strokeStyle = '#ffd700';
           ctx.lineWidth = 3;
@@ -766,7 +816,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.stroke();
         }
         
-        // הילה מיוחדת לאוכל מנחשים מתים
+        // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
         if (food.type === 'snake_food') {
           ctx.strokeStyle = food.color;
           ctx.lineWidth = 2;
@@ -781,77 +831,77 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       ctx.shadowBlur = 0;
     });
 
-    // ציור נחשים עם סקינים מתקדמים - כדורים נפרדים כמו בתמונה
+    // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ - ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ
     for (const p of state.players.values()) {
-      // זנב זוהר
+      // ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨
       p.segments.forEach((seg, index) => {
-        const alpha = 1 - (index / p.segments.length) * 0.3; // פחות שקיפות
-        const size = 12; // גודל קבוע לכל הקטעים כמו בתמונה
+        const alpha = 1 - (index / p.segments.length) * 0.3; // ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”
+        const size = 16; // ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ
         
-        // בחירת צבע לפי מיקום - סקין מיוחד
+        // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ - ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ
         let segmentColor = p.bodyColor || p.color;
         if (p.special && p.skin === 'rainbow') {
           const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'];
           segmentColor = colors[index % colors.length];
         }
         
-        // זוהר
+        // ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨
         ctx.shadowColor = segmentColor;
         ctx.shadowBlur = 10 + (p === state.me ? state.me.glow * 20 : 0);
         
-        // גרדיאנט פלסטיק מבריק מתקדם עם אפקטים
+        // ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
         const gradient = ctx.createRadialGradient(
-          seg.x - size * 0.3, seg.y - size * 0.3, 0, // היילייט למעלה-שמאל
+          seg.x - size * 0.3, seg.y - size * 0.3, 0, // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ-׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ
           seg.x, seg.y, size
         );
         
-        // אפקטים מיוחדים לכל סקין
+        // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
         if (p.special && p.skin === 'flame') {
-          // אפקט להבה - גרדיאנט צהוב-כתום-אדום
-          gradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          gradient.addColorStop(0.2, '#ffff00'); // צהוב
-          gradient.addColorStop(0.5, '#ff8c00'); // כתום
-          gradient.addColorStop(0.8, '#ff4500'); // אדום
-          gradient.addColorStop(1, 'rgba(139, 0, 0, 0.3)'); // רימלייט כהה
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֻ-׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          gradient.addColorStop(0.2, '#ffff00'); // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֻ
+          gradient.addColorStop(0.5, '#ff8c00'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          gradient.addColorStop(0.8, '#ff4500'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          gradient.addColorStop(1, 'rgba(139, 0, 0, 0.3)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ
         } else if (p.special && p.skin === 'rainbow') {
-          // אפקט קשת - גרדיאנט צבעוני
-          gradient.addColorStop(0, '#ffffff'); // היילייט לבן
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ©׳³ֲ³ײ³ג€” - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢
+          gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
           gradient.addColorStop(0.3, segmentColor);
           gradient.addColorStop(0.7, segmentColor);
-          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.15)'); // רימלייט דק
+          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.15)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§
         } else if (p.skin === 'tiger') {
-          // אפקט טיגריס - פסים כתום-שחור
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ ׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¡ - ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ-׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
           if (index % 2 === 0) {
-            // פס כתום
-            gradient.addColorStop(0, '#ffffff'); // היילייט לבן
-            gradient.addColorStop(0.3, '#ffa502'); // כתום בהיר
-            gradient.addColorStop(0.7, '#ff8c00'); // כתום
-            gradient.addColorStop(1, 'rgba(255, 140, 0, 0.2)'); // רימלייט כתום
+            // ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¡ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+            gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+            gradient.addColorStop(0.3, '#ffa502'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+            gradient.addColorStop(0.7, '#ff8c00'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+            gradient.addColorStop(1, 'rgba(255, 140, 0, 0.2)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
           } else {
-            // פס שחור
-            gradient.addColorStop(0, '#ffffff'); // היילייט לבן
-            gradient.addColorStop(0.3, '#696969'); // אפור בהיר
-            gradient.addColorStop(0.7, '#2c2c2c'); // שחור
-            gradient.addColorStop(1, 'rgba(0, 0, 0, 0.4)'); // רימלייט שחור
+            // ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¡ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
+            gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+            gradient.addColorStop(0.3, '#696969'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+            gradient.addColorStop(0.7, '#2c2c2c'); // ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0.4)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
           }
         } else if (p.skin === 'ice') {
-          // אפקט קרח - גרדיאנט תכלת-כחול
-          gradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          gradient.addColorStop(0.3, '#87ceeb'); // תכלת
-          gradient.addColorStop(0.7, '#00d4ff'); // כחול בהיר
-          gradient.addColorStop(1, 'rgba(0, 100, 200, 0.2)'); // רימלייט כחול
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ג€ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”-׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          gradient.addColorStop(0.3, '#87ceeb'); // ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”
+          gradient.addColorStop(0.7, '#00d4ff'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+          gradient.addColorStop(1, 'rgba(0, 100, 200, 0.2)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
         } else if (p.skin === 'dark') {
-          // אפקט כהה - גרדיאנט שחור-אפור
-          gradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          gradient.addColorStop(0.3, '#696969'); // אפור בהיר
-          gradient.addColorStop(0.7, '#4a4a4a'); // אפור כהה
-          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.4)'); // רימלייט שחור
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
+          gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          gradient.addColorStop(0.3, '#696969'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+          gradient.addColorStop(0.7, '#4a4a4a'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ
+          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.4)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
         } else {
-          // סגנון קלאסי
-          gradient.addColorStop(0, '#ffffff'); // היילייט לבן
+          // ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢
+          gradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
           gradient.addColorStop(0.3, segmentColor);
           gradient.addColorStop(0.8, segmentColor);
-          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.1)'); // רימלייט דק
+          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.1)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§
         }
         
         ctx.fillStyle = gradient;
@@ -860,66 +910,66 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
         ctx.arc(seg.x, seg.y, size, 0, Math.PI * 2);
         ctx.fill();
         
-        // קו מתאר עדין
+        // ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.2)';
         ctx.lineWidth = 1;
         ctx.stroke();
       });
       
-      // ראש מיוחד - גדול יותר כמו בתמונה
+      // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ
       if (p.segments.length > 0) {
         const head = p.segments[0];
-        const headSize = 18; // ראש גדול יותר כמו בתמונה
+        const headSize = 18; // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ
         
-        // זוהר חזק יותר לראש
+        // ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©
         const headColor = p.headColor || p.color;
         ctx.shadowColor = headColor;
         ctx.shadowBlur = 15 + (p === state.me ? state.me.glow * 25 : 0);
         
-        // גרדיאנט ראש פלסטיק מבריק מתקדם עם אפקטים
+        // ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
         const headGradient = ctx.createRadialGradient(
-          head.x - headSize * 0.25, head.y - headSize * 0.25, 0, // היילייט למעלה-שמאל
+          head.x - headSize * 0.25, head.y - headSize * 0.25, 0, // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ-׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ
           head.x, head.y, headSize
         );
         
-        // אפקטים מיוחדים לראש
+        // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©
         if (p.special && p.skin === 'flame') {
-          // ראש להבה - גרדיאנט צהוב-כתום-אדום
-          headGradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          headGradient.addColorStop(0.2, '#ffff00'); // צהוב
-          headGradient.addColorStop(0.4, '#ff8c00'); // כתום
-          headGradient.addColorStop(0.7, '#ff4500'); // אדום
-          headGradient.addColorStop(1, 'rgba(139, 0, 0, 0.2)'); // רימלייט כהה
+          // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֻ-׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0.2, '#ffff00'); // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֻ
+          headGradient.addColorStop(0.4, '#ff8c00'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0.7, '#ff4500'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(1, 'rgba(139, 0, 0, 0.2)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ
         } else if (p.special && p.skin === 'rainbow') {
-          // ראש קשת - גרדיאנט צבעוני
-          headGradient.addColorStop(0, '#ffffff'); // היילייט לבן
+          // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ©׳³ֲ³ײ³ג€” - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢
+          headGradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
           headGradient.addColorStop(0.3, headColor);
           headGradient.addColorStop(0.7, headColor);
-          headGradient.addColorStop(1, 'rgba(0, 0, 0, 0.1)'); // רימלייט דק
+          headGradient.addColorStop(1, 'rgba(0, 0, 0, 0.1)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§
         } else if (p.skin === 'tiger') {
-          // ראש טיגריס - כתום עם פסים שחורים
-          headGradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          headGradient.addColorStop(0.3, '#ffa502'); // כתום בהיר
-          headGradient.addColorStop(0.7, '#ff8c00'); // כתום
-          headGradient.addColorStop(1, 'rgba(255, 140, 0, 0.2)'); // רימלייט כתום
+          // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¡ - ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0.3, '#ffa502'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+          headGradient.addColorStop(0.7, '#ff8c00'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(1, 'rgba(255, 140, 0, 0.2)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
         } else if (p.skin === 'ice') {
-          // ראש קרח - גרדיאנט תכלת-כחול
-          headGradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          headGradient.addColorStop(0.3, '#87ceeb'); // תכלת
-          headGradient.addColorStop(0.7, '#00d4ff'); // כחול בהיר
-          headGradient.addColorStop(1, 'rgba(0, 100, 200, 0.15)'); // רימלייט כחול
+          // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ג€ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”-׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0.3, '#87ceeb'); // ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”
+          headGradient.addColorStop(0.7, '#00d4ff'); // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+          headGradient.addColorStop(1, 'rgba(0, 100, 200, 0.15)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
         } else if (p.skin === 'dark') {
-          // ראש כהה - גרדיאנט שחור-אפור
-          headGradient.addColorStop(0, '#ffffff'); // היילייט לבן
-          headGradient.addColorStop(0.3, '#696969'); // אפור בהיר
-          headGradient.addColorStop(0.7, '#4a4a4a'); // אפור כהה
-          headGradient.addColorStop(1, 'rgba(0, 0, 0, 0.3)'); // רימלייט שחור
+          // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ - ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
+          headGradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
+          headGradient.addColorStop(0.3, '#696969'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨
+          headGradient.addColorStop(0.7, '#4a4a4a'); // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ
+          headGradient.addColorStop(1, 'rgba(0, 0, 0, 0.3)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
         } else {
-          // סגנון קלאסי
-          headGradient.addColorStop(0, '#ffffff'); // היילייט לבן
+          // ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג€ֲ¢
+          headGradient.addColorStop(0, '#ffffff'); // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ
           headGradient.addColorStop(0.3, headColor);
           headGradient.addColorStop(0.8, headColor);
-          headGradient.addColorStop(1, 'rgba(0, 0, 0, 0.1)'); // רימלייט דק
+          headGradient.addColorStop(1, 'rgba(0, 0, 0, 0.1)'); // ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§
         }
         
         ctx.fillStyle = headGradient;
@@ -928,14 +978,14 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
         ctx.arc(head.x, head.y, headSize, 0, Math.PI * 2);
         ctx.fill();
         
-        // קו מתאר עדין לראש
+        // ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©
         ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
         
-        // עיניים מתקדמות עם אפקטים
+        // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ§׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
         if (p.skin === 'flame') {
-          // עיניים לוהטות - צהובות עם אישונים אדומים
+          // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ»ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” - ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#ffff00';
           ctx.shadowColor = '#ff4500';
           ctx.shadowBlur = 3;
@@ -946,7 +996,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 2.5, 0, Math.PI * 2);
           ctx.fill();
           
-          // אישונים אדומים
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#ff0000';
           ctx.shadowBlur = 0;
           ctx.beginPath();
@@ -956,7 +1006,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 1, 0, Math.PI * 2);
           ctx.fill();
         } else if (p.skin === 'tiger') {
-          // עיניים של טיגריס - כתומות עם אישונים שחורים
+          // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ ׳³ֲ³ײ»ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¡ - ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#ffa502';
           ctx.shadowColor = '#ff8c00';
           ctx.shadowBlur = 3;
@@ -967,7 +1017,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 2.5, 0, Math.PI * 2);
           ctx.fill();
           
-          // אישונים שחורים
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#000000';
           ctx.shadowBlur = 0;
           ctx.beginPath();
@@ -977,7 +1027,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 1, 0, Math.PI * 2);
           ctx.fill();
         } else if (p.skin === 'ice') {
-          // עיניים קרות - כחולות עם אישונים לבנים
+          // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” - ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#00d4ff';
           ctx.shadowColor = '#87ceeb';
           ctx.shadowBlur = 3;
@@ -988,7 +1038,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 2.5, 0, Math.PI * 2);
           ctx.fill();
           
-          // אישונים לבנים
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#ffffff';
           ctx.shadowBlur = 0;
           ctx.beginPath();
@@ -998,7 +1048,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 1, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // עיניים רגילות - לבנות עם אישונים שחורים
+          // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” - ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#ffffff';
           ctx.shadowBlur = 0;
           ctx.beginPath();
@@ -1008,7 +1058,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.arc(head.x + 4, head.y - 4, 2.5, 0, Math.PI * 2);
           ctx.fill();
           
-          // אישונים שחורים
+          // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
           ctx.fillStyle = '#000000';
           ctx.beginPath();
           ctx.arc(head.x - 4, head.y - 4, 1, 0, Math.PI * 2);
@@ -1018,7 +1068,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
           ctx.fill();
         }
         
-        // שם הנחש
+        // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©
         if (p.name) {
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 12px Arial';
@@ -1036,7 +1086,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
 
     ctx.restore();
     
-    // ציור UI
+    // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ UI
     drawUI();
   }
 
@@ -1047,16 +1097,16 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       return;
     }
     
-    // לוח תוצאות (ימין עליון)
+    // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€ ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€” (׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ)
     // Leaderboard hidden by request
     const players = Array.from(state.players.values()).sort((a, b) => (b.score || 0) - (a.score || 0));
     
-    // מיני-מפה (ימין תחתון)
+    // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ (׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ)
     const minimapSize = 120 / dpr;
     const minimapX = canvas.width / dpr - minimapSize - 20 / dpr;
     const minimapY = canvas.height / dpr - minimapSize - 20 / dpr;
     
-    // רקע מיני-מפה
+    // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ
     ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
     ctx.beginPath();
     ctx.arc(minimapX + minimapSize / 2, minimapY + minimapSize / 2, minimapSize / 2, 0, Math.PI * 2);
@@ -1065,7 +1115,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx.lineWidth = 1;
     ctx.stroke();
     
-    // ציור נחשים במיני-מפה
+    // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢-׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג‚¬ֲ
     const scale = minimapSize / state.worldSize;
     players.forEach(player => {
       if (player.segments.length > 0) {
@@ -1083,34 +1133,34 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       }
     });
     
-    // ניקוד (שמאל עליון)
+    // ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ (׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ)
     ctx.fillStyle = '#ffffff';
     ctx.font = `bold ${20 / dpr}px Arial`;
     ctx.textAlign = 'left';
     ctx.shadowColor = '#000000';
     ctx.shadowBlur = 2;
-    ctx.fillText(`ניקוד: ${state.score}`, 20 / dpr, 40 / dpr);
+    ctx.fillText(`׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ: ${state.score}`, 20 / dpr, 40 / dpr);
     ctx.shadowBlur = 0;
 
-    // הודעת האצה
+    // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ
     ctx.fillStyle = '#00ffff';
     ctx.font = `bold ${16 / dpr}px Arial`;
     ctx.textAlign = 'left';
     ctx.shadowColor = '#000000';
     ctx.shadowBlur = 2;
-    ctx.fillText('החזק עכבר להאצה!', 20 / dpr, 70 / dpr);
+    ctx.fillText('׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§ ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ!', 20 / dpr, 70 / dpr);
     ctx.shadowBlur = 0;
 
-    // הודעת אוכל מנחשים מתים
+    // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     ctx.fillStyle = '#ff6b6b';
     ctx.font = `bold ${14 / dpr}px Arial`;
     ctx.textAlign = 'left';
     ctx.shadowColor = '#000000';
     ctx.shadowBlur = 2;
-    ctx.fillText('נחשים מתים יוצרים אוכל!', 20 / dpr, 95 / dpr);
+    ctx.fillText('׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ!', 20 / dpr, 95 / dpr);
     ctx.shadowBlur = 0;
 
-    // כפתור Battle Pass (שמאל עליון)
+    // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ Battle Pass (׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ)
     const { x: bpX, y: bpY, w: bpW, h: bpH } = getBattlePassButtonRect();
     ctx.fillStyle = '#ffcc00';
     roundRect(ctx, bpX, bpY, bpW, bpH, 14 / dpr);
@@ -1122,12 +1172,12 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     ctx.font = `bold ${22 / dpr}px Arial`;
     ctx.textAlign = 'center';
     ctx.fillText('BATTLE PASS', bpX + bpW / 2, bpY + bpH / 1.6);
-    // טקסט עזרה
+    // ׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¡׳³ֲ³ײ»ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ
     ctx.fillStyle = 'rgba(255,255,255,0.8)';
     ctx.font = `${12 / dpr}px Arial`;
-    ctx.fillText('או לחצו B לפתיחה', bpX + bpW / 2, bpY + bpH + 18 / dpr);
+    ctx.fillText('׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ¢ B ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ', bpX + bpW / 2, bpY + bpH + 18 / dpr);
 
-    // כפתורי סקינים (שמאל תחתון)
+    // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ (׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ)
     const skinButtonSize = 40 / dpr;
     const skinButtonY = canvas.height / dpr - skinButtonSize - 20 / dpr;
     const skinNames = ['classic', 'rainbow', 'tiger', 'flame', 'ice', 'dark'];
@@ -1136,16 +1186,16 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       const buttonX = 20 / dpr + index * (skinButtonSize + 10 / dpr);
       const isSelected = state.selectedSkin === skinName;
       
-      // רקע כפתור
+      // ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ¢ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨
       ctx.fillStyle = isSelected ? '#00ff00' : 'rgba(255, 255, 255, 0.2)';
       ctx.fillRect(buttonX, skinButtonY, skinButtonSize, skinButtonSize);
       
-      // מסגרת
+      // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ³ג€”
       ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.5)';
       ctx.lineWidth = 2;
       ctx.strokeRect(buttonX, skinButtonY, skinButtonSize, skinButtonSize);
       
-      // צבע סקין
+      // ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¢ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
       const skin = SNAKE_SKINS[skinName];
       if (skin) {
         ctx.fillStyle = skin.headColor;
@@ -1155,21 +1205,21 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
       }
     });
     
-    // הודעת משחק הסתיים
+    // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ³ג€”׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     if (state.gameOver) {
       ctx.fillStyle = 'rgba(255, 0, 0, 0.9)';
       ctx.font = `bold ${32 / dpr}px Arial`;
       ctx.textAlign = 'center';
       ctx.shadowColor = '#000000';
       ctx.shadowBlur = 4;
-      ctx.fillText('משחק הסתיים!', canvas.width / dpr / 2, canvas.height / dpr / 2);
+      ctx.fillText('׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ³ג€”׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ!', canvas.width / dpr / 2, canvas.height / dpr / 2);
       ctx.font = `${20 / dpr}px Arial`;
-      ctx.fillText(`ניקוד סופי: ${state.score}`, canvas.width / dpr / 2, canvas.height / dpr / 2 + 40);
+      ctx.fillText(`׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג€ֳ—׳³ֲ³׳’ג€ֲ¢: ${state.score}`, canvas.width / dpr / 2, canvas.height / dpr / 2 + 40);
       ctx.shadowBlur = 0;
     }
   }
 
-  // עזר: בדיקת לחיצה על כפתורי הסקינים
+  // ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¨: ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
   function getSkinButtonHit(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
@@ -1188,7 +1238,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     return null;
   }
 
-  // החלפת סקין פנימית (לשימוש מתוך מאזיני אירועים)
+  // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ³ג€” (׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ© ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ)
   function applySkin(skinName) {
     if (!SNAKE_SKINS[skinName]) return;
     state.selectedSkin = skinName;
@@ -1203,7 +1253,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     }
   }
 
-  // לולאת משחק – fixed timestep 60fps עם accumulator
+  // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ³ג€” ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ fixed timestep 60fps ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ accumulator
   let raf = 0;
   let last = performance.now();
   let accumulator = 0;
@@ -1233,22 +1283,33 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     cancelAnimationFrame(raf);
   }
 
-  // שליטה בעכבר/מגע (Pointer Events)
+  // External control hooks for mobile HUD/joystick
+  function setPointerCanvas(x, y) {
+    // x,y in canvas local coordinates (CSS pixels)
+    state.mousePos.x = x;
+    state.mousePos.y = y;
+  }
+
+  function setBoost(active) {
+    state.mousePressed = !!active;
+  }
+
+  // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨/׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ¢ (Pointer Events)
   canvas.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
     state.mousePos.x = e.clientX - rect.left;
     state.mousePos.y = e.clientY - rect.top;
   });
 
-  // האצה כשלחוצים על הקלט
+  // ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ׳³ֲ³ײ»ֲ
   canvas.addEventListener('pointerdown', (e) => {
-    // אם לוחצים על כפתור סקין – אל תאיץ, רק החלף סקין
+    // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¥, ׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ§ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ£ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     const hit = getSkinButtonHit(e.clientX, e.clientY);
     if (hit) {
       applySkin(hit);
-      return; // ביטול האצה ורעידות
+      return; // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”
     }
-    // אם לוחצים על כפתור Battle Pass – פתח
+    // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ Battle Pass ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ג€
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -1264,25 +1325,25 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     state.mousePressed = false;
   });
   
-  // גם כשלוחצים מחוץ לקנבס
+  // ׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¥ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¡
   window.addEventListener('pointerup', () => {
     state.mousePressed = false;
   });
 
-  // כפתורי סקינים – שימוש ב-hit-test אחיד כדי למנוע double-trigger
+  // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ© ׳³ֲ³׳’ג‚¬ֻ-hit-test ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¢ double-trigger
   canvas.addEventListener('click', (e) => {
-    // אם תצוגת Battle Pass פעילה - בדיקת כפתור סגירה
+    // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ³ג€”׳³ֲ³ײ²ֲ¦׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³ײ³ג€” Battle Pass ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ - ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ
     if (state.showBattlePass && battlePassCloseArea) {
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const a = battlePassCloseArea;
-      // בדיקת כפתור סגירה
+      // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ¡׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג‚¬ֲ
       if (x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h) {
         state.showBattlePass = false;
         return;
       }
-      // בדיקת כפתורי דרישה/פרימיום
+      // ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ§׳³ֲ³ײ³ג€” ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ֲ/׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
       if (bpHit.claimAreas && bpHit.claimAreas.length) {
         for (const area of bpHit.claimAreas) {
           if (x >= area.x && x <= area.x + area.w && y >= area.y && y <= area.y + area.h) {
@@ -1292,10 +1353,10 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
         }
       }
     }
-    // כפתורי סקינים
+    // ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨׳³ֲ³׳’ג€ֲ¢ ׳³ֲ³ײ²ֲ¡׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ
     const hit = getSkinButtonHit(e.clientX, e.clientY);
     if (hit) { applySkin(hit); return; }
-    // אזור “באטל פאס” – שמאל עליון
+    // ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ג€׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ¨ ׳³ג€™׳’ג€ֲ¬ײ²ֲ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³ײ»ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג€ֳ—׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ¡׳³ג€™׳’ג€ֲ¬ײ²ֲ ׳³ג€™׳’ג€ֲ¬׳’ג‚¬ֲ ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ¢׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ²ֲ
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left, y = e.clientY - rect.top;
     const bp = getBattlePassButtonRect();
@@ -1304,7 +1365,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     }
   });
 
-  // שליטה במקלדת (גיבוי)
+  // ׳³ֲ³ײ²ֲ©׳³ֲ³ײ²ֲ׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ»ֲ׳³ֲ³׳’ג‚¬ֲ ׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ³ג€” (׳³ֲ³׳’ג‚¬ג„¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג‚¬ֻ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³׳’ג€ֲ¢)
   window.addEventListener("keydown", (e) => {
     if (!state.me) return;
     switch (e.key) {
@@ -1324,10 +1385,13 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     start,
     stop,
     getScore: () => state.score,
+    getPlayers: () => Array.from(state.players.values()).map(p => ({ id: p.id, name: p.name, score: p.score || 0 })) ,
+    setPointerCanvas,
+    setBoost,
     changeSkin(skinName) {
       if (SNAKE_SKINS[skinName]) {
         state.selectedSkin = skinName;
-        // אם השחקן כבר קיים, עדכן אותו
+        // ׳³ֲ³ײ²ֲ׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֲ׳³ֲ³ײ²ֲ©׳³ֲ³׳’ג‚¬ג€׳³ֲ³ײ²ֲ§׳³ֲ³ײ²ֲ ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³׳’ג‚¬ֻ׳³ֲ³ײ²ֲ¨ ׳³ֲ³ײ²ֲ§׳³ֲ³׳’ג€ֲ¢׳³ֲ³׳’ג€ֲ¢׳³ֲ³ײ²ֲ, ׳³ֲ³ײ²ֲ¢׳³ֲ³׳’ג‚¬ֲ׳³ֲ³׳’ג‚¬ֳ·׳³ֲ³ײ²ֲ ׳³ֲ³ײ²ֲ׳³ֲ³׳’ג‚¬ֲ¢׳³ֲ³ײ³ג€”׳³ֲ³׳’ג‚¬ֲ¢
         if (state.me) {
           const selectedSkin = SNAKE_SKINS[skinName];
           state.me.skin = skinName;
@@ -1351,6 +1415,7 @@ export function createGame({ canvas, mapId = "default", mode = "solo" }) {
     },
   };
 }
+
 
 
 

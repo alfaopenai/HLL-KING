@@ -7,7 +7,7 @@ import { createPageUrl } from '@/utils';
 
 export default function Skins() {
   return (
-    <div className="min-h-screen p-4 md:p-8 flex items-center justify-center">
+    <div className="min-h-[100dvh] p-4 md:p-8 flex items-center justify-center safe-pb">
       <Card className="bg-white/10 backdrop-blur-lg border-white/20 shadow-2xl max-w-md w-full">
         <CardHeader>
           <div className="flex items-center justify-between">
