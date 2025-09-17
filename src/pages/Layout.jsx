@@ -1,16 +1,20 @@
-ο»Ώ
+
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Crown, Medal, Star, Settings, Home, ShoppingCart, Gamepad2 } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
+import BottomNav from "@/components/mobile/BottomNav";
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
+  const isMobile = useIsMobile();
+  const hideChromeForGame = currentPageName === "Game"; // Hide chrome on Game for maximum canvas area
 
   return (
-    <div className="game-container-3d min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white relative overflow-hidden">
+    <div className="game-container-3d min-h-[100dvh] safe-pb bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white relative overflow-hidden">
       {/* Floating particles background */}
-      <div className="particles-bg">
+      <div className="particles-bg" style={{display: currentPageName === "Game" ? "none" : undefined}}>
         <div className="particle"></div>
         <div className="particle"></div>
         <div className="particle"></div>
@@ -23,9 +27,9 @@ export default function Layout({ children, currentPageName }) {
       </div>
       
       {/* Background Stars Animation */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden" style={{display: currentPageName === "Game" ? "none" : undefined}}>
         {[...Array(20)].map((_, i) => {
-          // Χ™Χ¦Χ™Χ¨Χª ΧΆΧ¨Χ›Χ™Χ Χ§Χ‘Χ•ΧΆΧ™Χ ΧΧ›Χ star
+          // ιφιψϊ ςψλιν χαεςιν μλμ star
           const left = (i * 5.5) % 100;
           const top = (i * 7.3) % 100;
           return (
@@ -44,7 +48,7 @@ export default function Layout({ children, currentPageName }) {
       </div>
 
       {/* Navigation Bar */}
-      {currentPageName !== "Onboarding" && (
+      {currentPageName !== "Onboarding" && !hideChromeForGame && (
         <nav className="nav-3d relative z-10 bg-black/20 border-b border-white/10 depth-layer-2">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center h-16 rtl:flex-row-reverse">
@@ -67,7 +71,7 @@ export default function Layout({ children, currentPageName }) {
                   }`}
                 >
                   <Home className="w-4 h-4" />
-                  <span className="hidden sm:inline">Χ‘Χ™Χª</span>
+                  <span className="hidden sm:inline">αιϊ</span>
                 </Link>
 
                 <Link 
@@ -79,7 +83,7 @@ export default function Layout({ children, currentPageName }) {
                   }`}
                 >
                   <Gamepad2 className="w-4 h-4" />
-                  <span className="hidden sm:inline">Χ©Χ—Χ§</span>
+                  <span className="hidden sm:inline">ωηχ</span>
                 </Link>
 
                 <Link 
@@ -91,7 +95,7 @@ export default function Layout({ children, currentPageName }) {
                   }`}
                 >
                   <ShoppingCart className="w-4 h-4" />
-                  <span className="hidden sm:inline">Χ—Χ Χ•Χª</span>
+                  <span className="hidden sm:inline">ηπεϊ</span>
                 </Link>
                 
                 <div className="score-3d interactive-3d flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-orange-500 px-4 py-2 rounded-full shadow-lg">
@@ -105,20 +109,25 @@ export default function Layout({ children, currentPageName }) {
       )}
 
       {/* Main Content */}
-      <main className="relative z-10">
+      <main className={`relative z-10 ${hideChromeForGame ? 'p-0' : ''}`}>
         {children}
       </main>
 
       {/* Footer */}
-      {currentPageName !== "Onboarding" && (
+      {currentPageName !== "Onboarding" && !hideChromeForGame && (
         <footer className="nav-3d relative z-10 mt-auto bg-black/20 border-t border-white/10 depth-layer-1">
           <div className="max-w-7xl mx-auto px-4 py-6 text-center">
             <p className="text-white/60 text-sm text-3d">
-              Χ›Χ Χ”Χ–Χ›Χ•Χ™Χ•Χª Χ©ΧΧ•Χ¨Χ•Χª Β© Snake Stars 2024
+              λμ δζλειεϊ ωξεψεϊ © Snake Stars 2024
             </p>
           </div>
         </footer>
       )}
+      {currentPageName !== "Onboarding" && !hideChromeForGame && (
+        <BottomNav />
+      )}
     </div>
   );
 }
+
+

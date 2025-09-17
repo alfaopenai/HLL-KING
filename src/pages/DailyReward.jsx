@@ -43,7 +43,7 @@ export default function DailyRewardPage() {
   };
 
   return (
-    <div className="min-h-screen p-6 flex items-center justify-center">
+    <div className="min-h-[100dvh] p-6 safe-pb flex items-center justify-center">
       <div className="w-full max-w-xl card-3d bg-white/10 border border-white/20 rounded-2xl p-6 text-center">
         <div className="text-3xl font-extrabold mb-2">פרס יומי!</div>
         <div className="text-white/70 mb-6">חזור כל יום וקבל מטבעות</div>
@@ -77,6 +77,5 @@ export default function DailyRewardPage() {
     </div>
   );
 }
-
 
 

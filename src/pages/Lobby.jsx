@@ -216,7 +216,7 @@ export default function Lobby() {
 
   if (isLoading) {
     return (
-      <div className="game-container-3d min-h-screen flex items-center justify-center">
+      <div className="game-container-3d min-h-[100dvh] safe-pb flex items-center justify-center">
         <div className="text-center">
           {/* פרס יומי (replacing Quick Stats) */}
           <motion.div
@@ -234,16 +234,21 @@ export default function Lobby() {
   const isRewardAvailable = !timeUntilReward;
 
   return (
-    <div className="game-container-3d min-h-screen">
-      {/* Battle Pass quick button (always visible) */}
-      <button
-        onClick={() => setShowBattlePass(true)}
-        className="fixed top-4 right-4 z-[100] px-5 py-2 rounded-xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 text-black shadow-xl border border-yellow-300/60 hover:from-yellow-300 hover:to-orange-400"
-      >
+    <div id="lobby-root" dir="rtl" className="min-h-[100dvh] overflow-x-hidden bg-gradient-to-b from-[#111633] to-[#0a0f26] text-white">
+      <div className="mx-auto h-full max-w-screen-xl grid grid-rows-[64px,1fr,auto] gap-4 px-4 py-3">
+        {/* Header */}
+        <header className="flex items-center justify-end">
+          {/* Battle Pass quick button (always visible) */}
+          <button
+            onClick={() => setShowBattlePass(true)}
+            className="px-5 py-2 rounded-xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 text-black shadow-xl border border-yellow-300/60 hover:from-yellow-300 hover:to-orange-400"
+          >
         באטל פאס
-      </button>
-      {/* Enhanced Floating Particles Background */}
-      <div className="particles-bg">
+          </button>
+        </header>
+        {/* Enhanced Floating Particles Background */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-clip">
+      <div className="absolute inset-0 pointer-events-none overflow-clip particles-bg">
         {[...Array(20)].map((_, i) => (
           <motion.div
             key={i}
@@ -267,6 +272,8 @@ export default function Lobby() {
           />
         ))}
       </div>
+
+          {/* Main content column (keeps existing content intact) */}
 
       {/* Play Modal */}
       {isPlayModalOpen && (
@@ -327,7 +334,7 @@ export default function Lobby() {
         )}
       </div>
 
-      <div className="p-3">
+      <div className="col-span-full p-3 md:p-6">
         {/* Compact balances row (no hero) */}
             <div className="flex justify-center gap-4 mb-3">
           <div className="bg-white/10 rounded-xl px-3 py-2 border border-white/20">
@@ -591,7 +598,13 @@ export default function Lobby() {
             </Card>
           </motion.div>
         </div>
+        {/* Close wrapper from earlier (p-3) */}
+        </div>
 
+          {/* End main content column */}
+        </div>
+        {/* Footer / CTA */}
+        <footer className="h-12 rounded-xl bg-white/5 backdrop-blur flex items-center justify-center text-sm text-white/70"></footer>
         {/* Modals */}
         <DailyRewardModal 
           isOpen={isRewardModalOpen} 
@@ -604,4 +617,6 @@ export default function Lobby() {
     </div>
   );
 }
+
+
 

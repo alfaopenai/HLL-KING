@@ -36,12 +36,13 @@ body {
 .game-container-3d {
   transform-style: preserve-3d;
   perspective: 1000px;
-  min-height: 100vh;
+  /* Use dynamic viewport height for mobile address bar behavior */
+  min-height: 100dvh;
   position: relative;
   /* Fix shaking by disabling GPU acceleration for background */
   will-change: auto;
   transform: translateZ(0);
-  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  background: radial-gradient(1200px 600px at 50% 0%, #122033 0%, #0b0f16 55%, #090d12 100%);
 }
 
 /* Floating particles background */
@@ -329,114 +330,44 @@ body {
   }
 }
 
-/* Additional safety measures for DOM manipulation */
-[data-radix-portal] {
-  z-index: 9999 !important;
-  position: fixed !important;
+
+/* Snake.io-inspired HUD styling (scoped classes) */
+.snakeio-panel {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
 }
-
-[data-radix-popper-content-wrapper] {
-  z-index: 9999 !important;
+.snakeio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08));
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 6px 16px rgba(0,0,0,0.35);
 }
+.snakeio-chip-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+.snakeio-chip-value { font-weight: 800; color: #ffd24a; text-shadow: 0 2px 8px rgba(255, 210, 74, 0.5); }
 
-/* Prevent any orphaned elements from causing issues */
-div[style*="position: fixed"][style*="z-index"] {
-  pointer-events: auto !important;
+.snakeio-boost {
+  width: 88px; height: 88px; border-radius: 9999px;
+  background: radial-gradient(60% 60% at 40% 35%, #fff1a6 0%, #ffd24a 40%, #ff9f1a 75%, #ff8b00 100%);
+  box-shadow: 0 12px 30px rgba(255, 159, 26, 0.55), inset 0 -6px 12px rgba(0,0,0,0.25);
+  border: 2px solid rgba(255, 210, 74, 0.6);
+  transition: transform 0.05s ease, filter 0.15s ease;
 }
+.snakeio-boost:active { transform: scale(0.96); }
 
-/* Ensure proper cleanup of motion elements */
-[data-framer-motion-portal] {
-  z-index: 9998 !important;
-  position: fixed !important;
+/* nipplejs joystick skin */
+.nipple .back {
+  background: rgba(255,255,255,0.12) !important;
+  border: 2px solid rgba(255,255,255,0.28) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35) !important;
 }
-
-/* Additional cleanup for any problematic elements */
-[style*="z-index: 9999"],
-[style*="z-index: 9998"],
-[style*="z-index: 9997"] {
-  position: relative !important;
+.nipple .front {
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0.7)) !important;
+  border: 2px solid rgba(255,255,255,0.9) !important;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.2), 0 8px 20px rgba(0,0,0,0.35) !important;
 }
-
-/* Prevent animation conflicts with Radix UI */
-[data-radix-select-content],
-[data-radix-dialog-content],
-[data-radix-popover-content] {
-  animation: none !important;
-  transition: none !important;
-}
-
-/* Theme variables */
-
-
-
-
-/* Aggressive cleanup for framer-motion */
-[data-framer-motion-portal],
-[data-framer-motion-content] {
-  position: relative !important;
-  z-index: auto !important;
-}
-
-/* Prevent any motion divs from causing issues */
-div[data-framer-motion-portal] {
-  position: relative !important;
-  z-index: auto !important;
-}
-
-/* Force cleanup of any problematic portals */
-[data-radix-portal],
-[data-framer-motion-portal] {
-  position: relative !important;
-  z-index: auto !important;
-  pointer-events: auto !important;
-}
-
-/* Prevent any orphaned elements */
-*[style*="position: fixed"][style*="z-index"] {
-  position: relative !important;
-  z-index: auto !important;
-}
-
-/* Additional safety for all elements */
-* {
-  position: relative !important;
-  z-index: auto !important;
-}
-
-/* Override for specific elements that need positioning */
-.game-container-3d,
-.nav-3d,
-.card-3d,
-.btn-3d,
-.input-3d,
-.score-3d,
-.modal-3d {
-  position: relative !important;
-  z-index: auto !important;
-}
-
-/* Force cleanup of any problematic nodes */
-[data-radix-*] {
-  position: relative !important;
-  z-index: auto !important;
-}
-
-/* Prevent any animation conflicts */
-* {
-  animation: none !important;
-  transition: none !important;
-}
-
-/* Allow only specific animations */
-.particle,
-.logo-3d,
-.progress-dot,
-.food-3d,
-.spinner-3d,
-.btn-3d:hover,
-.card-3d:hover {
-  animation: inherit !important;
-  transition: inherit !important;
-}
-
-
